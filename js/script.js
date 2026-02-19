@@ -252,7 +252,7 @@ function showVersePopup() {
 
 /* ================= TABS ================= */
 document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
+  btn.onclick = () => {
     document
       .querySelectorAll(".tab-content")
       .forEach((c) => c.classList.add("hidden"));
@@ -265,7 +265,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
       .forEach((b) => b.classList.add("bg-gray-400"));
     btn.classList.remove("bg-gray-400");
     btn.classList.add("bg-indigo-600");
-  });
+  };
 });
 
 /* ================= CHALLENGES ================= */
@@ -458,6 +458,24 @@ document.getElementById("nextBtn").addEventListener("click", () => {
   currentQuizIndex = Math.floor(Math.random() * quizQuestions.length);
   showQuestion();
 });
+
+const backToTopBtn = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.remove("opacity-0", "invisible");
+    backToTopBtn.classList.add("opacity-100");
+  } else {
+    backToTopBtn.classList.add("opacity-0", "invisible");
+    backToTopBtn.classList.remove("opacity-100");
+  }
+});
+
+backToTopBtn.onclick = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
 
 /* ================= INIT ================= */
 window.onload = function () {
