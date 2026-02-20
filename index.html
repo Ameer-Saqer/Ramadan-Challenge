@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/output.css" />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +16,7 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
     <link rel="icon" href="image/half-moon.png" />
     <title>Ramadan Challenge</title>
     <style>
@@ -24,60 +26,149 @@
     </style>
   </head>
   <body
-    class="bg-gradient-to-br from-emerald-900 via-green-800 to-teal-900 min-h-screen text-white"
+    class="bg-gradient-to-br from-emerald-950 via-green-900 to-teal-950 min-h-screen text-white relative overflow-x-hidden"
   >
-    <!-- back to top -->
+    <!-- عناصر زخرفية متحركة باستخدام Tailwind -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <!-- نجوم متلألئة -->
+      <div
+        class="absolute top-10 left-[10%] w-1 h-1 bg-yellow-300 rounded-full animate-ping opacity-30"
+      ></div>
+      <div
+        class="absolute top-20 right-[15%] w-1.5 h-1.5 bg-yellow-400 rounded-full animate-ping opacity-40 delay-300"
+      ></div>
+      <div
+        class="absolute bottom-32 left-[20%] w-1 h-1 bg-yellow-300 rounded-full animate-ping opacity-30 delay-700"
+      ></div>
+      <div
+        class="absolute top-40 right-[25%] w-2 h-2 bg-yellow-500 rounded-full animate-ping opacity-20 delay-500"
+      ></div>
+      <div
+        class="absolute bottom-20 right-[30%] w-1 h-1 bg-yellow-300 rounded-full animate-ping opacity-40 delay-200"
+      ></div>
+      <div
+        class="absolute top-60 left-[40%] w-1.5 h-1.5 bg-yellow-400 rounded-full animate-ping opacity-30 delay-1000"
+      ></div>
+      <div
+        class="absolute top-[25%] right-[8%] text-7xl opacity-10 animate-pulse delay-1000"
+      >
+        🪔
+      </div>
+      <div
+        class="absolute bottom-[30%] right-[15%] text-7xl opacity-10 animate-pulse delay-500"
+      >
+        🌙
+      </div>
+      <div
+        class="absolute top-[45%] left-[20%] text-5xl opacity-10 animate-spin-slow"
+      >
+        ⭐
+      </div>
+      <div
+        class="absolute top-[55%] right-[25%] text-6xl opacity-10 animate-pulse delay-200"
+      >
+        🕌
+      </div>
+    </div>
+
+    <!-- زر العودة للأعلى -->
     <button
       id="backToTop"
-      class="fixed bottom-6 right-6 bg-white text-black p-3 rounded-full shadow-lg hover:bg-yellow-500 hover:scale-110 transition-all duration-300 opacity-0 invisible z-50 cursor-pointer w-20"
+      class="fixed bottom-6 right-6 bg-gradient-to-r from-yellow-500 to-amber-600 text-white p-4 rounded-full shadow-2xl hover:from-yellow-600 hover:to-amber-700 hover:scale-110 transition-all duration-300 opacity-0 invisible z-50 cursor-pointer w-14 h-14 flex items-center justify-center"
     >
-      <i class="fa-solid fa-angles-up mt-2 text-2xl text-emerald-900"></i>
+      <i class="fa-solid fa-angles-up text-2xl"></i>
     </button>
 
-    <div class="max-w-7xl mx-auto p-6">
-      <!-- HEADER -->
-      <div class="text-center mb-8">
-        <h1 class="text-4xl font-bold mb-2">تحديات رمضان 🌙</h1>
-        <div class="flex justify-center gap-4 mb-2 flex-wrap">
-          <p>النقاط: <span id="points">0</span></p>
-          <p>
-            المستوى: <span id="level">1</span> -
-            <span id="badge">🌱 مبتدئ</span>
-          </p>
-          <p>🔥 سلسلة الإنجاز: <span id="streak">0</span> يوم</p>
+    <div class="max-w-7xl mx-auto p-6 relative z-10">
+      <!-- HEADER مع تأثيرات -->
+      <div
+        class="text-center mb-8 bg-black/20 backdrop-blur-sm p-8 rounded-3xl border-2 border-yellow-500/30 shadow-2xl"
+      >
+        <div class="flex justify-center items-center gap-4 mb-4">
+          <h1
+            class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-yellow-400 to-amber-300"
+          >
+            تحديات رمضان
+          </h1>
+          <span class="text-5xl animate-bounce delay-700">🌙</span>
         </div>
-        <div class="w-full bg-gray-700 h-4 rounded-full">
+
+        <div class="flex justify-center gap-6 mb-4 flex-wrap">
+          <div
+            class="bg-emerald-900/50 px-6 py-3 rounded-2xl border border-yellow-500/50"
+          >
+            <span class="text-yellow-400 ml-2">⭐</span>
+            <span
+              >النقاط:
+              <span id="points" class="font-bold text-2xl text-yellow-300"
+                >0</span
+              ></span
+            >
+          </div>
+          <div
+            class="bg-emerald-900/50 px-6 py-3 rounded-2xl border border-yellow-500/50"
+          >
+            <span class="text-yellow-400 ml-2">📊</span>
+            <span
+              >المستوى:
+              <span id="level" class="font-bold text-2xl text-yellow-300"
+                >1</span
+              >
+              - <span id="badge" class="font-bold">🌱 مبتدئ</span></span
+            >
+          </div>
+          <div
+            class="bg-emerald-900/50 px-6 py-3 rounded-2xl border border-yellow-500/50"
+          >
+            <span class="text-yellow-400 ml-2">🔥</span>
+            <span
+              >السلسلة:
+              <span id="streak" class="font-bold text-2xl text-yellow-300"
+                >0</span
+              >
+              يوم</span
+            >
+          </div>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div
+          class="w-full bg-gray-700/50 h-5 rounded-full overflow-hidden border-2 border-yellow-500/30"
+        >
           <div
             id="progressBar"
-            class="bg-green-400 h-4 rounded-full transition-all duration-700 ease-out"
-          ></div>
+            class="bg-gradient-to-l from-green-400 to-emerald-500 h-5 rounded-full transition-all duration-700 ease-out relative"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"
+            ></div>
+          </div>
         </div>
-        <p id="motivationalMessage" class="mt-3 text-yellow-300"></p>
 
         <button
           onclick="bonusChallenge()"
-          class="mt-4 bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold transition transform duration-200 hover:bg-yellow-600 hover:scale-105 curspor-pointer"
+          class="mt-6 bg-gradient-to-r from-yellow-500 to-amber-600 text-black px-8 py-3 rounded-2xl font-bold transition-all duration-300 hover:from-yellow-600 hover:to-amber-700 hover:scale-110 hover:shadow-2xl cursor-pointer text-lg border-2 border-yellow-300/50"
         >
           🎁 تحدي إضافي
         </button>
       </div>
 
       <!-- TABS -->
-      <div class="flex justify-center mb-6 gap-4 flex-wrap">
+      <div class="flex justify-center mb-8 gap-4 flex-wrap">
         <button
-          class="tab-btn bg-indigo-600 px-4 py-2 rounded cursor-pointer shadow hover:scale-105 duration-400 hover:bg-gray-500"
+          class="tab-btn bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 rounded-2xl cursor-pointer shadow-lg hover:scale-105 transition-all duration-300 text-lg font-bold border-2 border-yellow-500/30"
           data-tab="challenges"
         >
           🏆 التحديات اليومية
         </button>
         <button
-          class="tab-btn bg-gray-400 px-4 py-2 rounded cursor-pointer shadow hover:scale-105 duration-400 hover:bg-gray-500"
+          class="tab-btn bg-gray-700/50 px-6 py-3 rounded-2xl cursor-pointer shadow-lg hover:scale-105 transition-all duration-300 text-lg font-bold border-2 border-yellow-500/30 backdrop-blur-sm"
           data-tab="quran"
         >
           📖 ختم المصحف
         </button>
         <button
-          class="tab-btn bg-gray-400 px-4 py-2 rounded cursor-pointer shadow hover:scale-105 duration-400 hover:bg-gray-500"
+          class="tab-btn bg-gray-700/50 px-6 py-3 rounded-2xl cursor-pointer shadow-lg hover:scale-105 transition-all duration-300 text-lg font-bold border-2 border-yellow-500/30 backdrop-blur-sm"
           data-tab="quiz"
         >
           📝 أسئلة رمضانية
@@ -87,67 +178,121 @@
       <!-- CHALLENGES TAB -->
       <div
         id="challenges"
-        class="tab-content grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        class="tab-content grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
       ></div>
 
       <!-- QURAN TAB -->
       <div
         id="quran"
-        class="tab-content hidden bg-white text-black p-6 rounded-xl shadow"
+        class="tab-content hidden bg-gradient-to-br from-emerald-900/80 to-green-800/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border-2 border-yellow-500/30"
       >
-        <h2 class="text-xl font-bold mb-4">📖 ختمة رمضان</h2>
-        <p id="currentJuz" class="mb-3"></p>
-        <div class="w-full bg-gray-300 rounded-full h-4 mb-3">
+        <h2
+          class="text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-l from-yellow-400 to-amber-300"
+        >
+          📖 ختمة رمضان
+        </h2>
+        <p id="currentJuz" class="mb-4 text-xl text-center"></p>
+        <div
+          class="w-full bg-gray-700/50 rounded-full h-6 mb-4 overflow-hidden border-2 border-yellow-500/30"
+        >
           <div
             id="quranBar"
-            class="bg-green-600 h-4 rounded-full transition-all duration-500 ease-out"
-          ></div>
+            class="bg-gradient-to-l from-green-400 to-emerald-500 h-6 rounded-full transition-all duration-500 ease-out relative"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"
+            ></div>
+          </div>
         </div>
-        <button
-          onclick="completeJuz()"
-          class="bg-green-600 text-white px-4 py-2 rounded transition transform duration-200 hover:bg-green-700 hover:scale-105"
-        >
-          تم قراءة الجزء
-        </button>
+        <div class="flex justify-center">
+          <button
+            onclick="completeJuz()"
+            class="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-8 py-3 rounded-2xl font-bold transition-all duration-300 hover:from-green-700 hover:to-emerald-700 hover:scale-110 hover:shadow-2xl text-lg border-2 border-yellow-500/30"
+          >
+            ✅ تم قراءة الجزء
+          </button>
+        </div>
       </div>
 
       <!-- QUIZ TAB -->
-      <div
-        id="quiz"
-        class="tab-content hidden text-black p-6 flex flex-col items-center"
-      >
+      <div id="quiz" class="tab-content hidden p-6 flex flex-col items-center">
         <div
           id="quizCard"
-          class="w-full sm:w-3/4 md:w-1/2 bg-white p-6 rounded-xl shadow-lg transform transition duration-300 hover:shadow-2xl"
+          class="w-full sm:w-3/4 md:w-1/2 bg-gradient-to-br from-white to-gray-100 p-8 rounded-3xl shadow-2xl transform transition-all duration-300 hover:shadow-3xl border-4 border-yellow-500/30"
         >
-          <p id="quizQuestion" class="text-xl font-bold mb-4"></p>
-          <div id="quizOptions" class="grid grid-cols-1 gap-3"></div>
+          <div class="flex justify-center mb-4">
+            <span class="text-5xl animate-pulse">🕌</span>
+          </div>
+          <p
+            id="quizQuestion"
+            class="text-2xl font-bold mb-6 text-gray-800 text-center"
+          ></p>
+          <div id="quizOptions" class="grid grid-cols-1 gap-4"></div>
           <button
             id="nextBtn"
-            class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 hover:scale-105 transition transform duration-200"
+            class="mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-2xl font-bold hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition-all duration-300 w-full text-lg border-2 border-yellow-500/30"
           >
-            السؤال التالي
+            السؤال التالي ←
           </button>
         </div>
       </div>
 
       <!-- HISTORY & STATS -->
-      <div class="mt-8 bg-white/10 p-6 rounded-xl">
-        <h2 class="text-2xl font-bold mb-4">📜 سجل الإنجازات</h2>
-        <ul id="historyList" class="space-y-2 text-sm"></ul>
-        <div class="mt-6">
-          <h2 class="text-xl font-bold mb-2">📊 الإحصائيات</h2>
-          <p>إجمالي المهام المنجزة: <span id="totalCompleted">0</span></p>
-          <p>نسبة الإنجاز: <span id="percentage">0</span>%</p>
+      <div
+        class="mt-8 bg-gradient-to-br from-black/30 to-gray-900/30 backdrop-blur-sm p-8 rounded-3xl border-2 border-yellow-500/30"
+      >
+        <h2
+          class="text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-l from-yellow-400 to-amber-300"
+        >
+          📜 سجل الإنجازات
+        </h2>
+        <ul
+          id="historyList"
+          class="space-y-3 text-lg max-h-80 overflow-y-auto custom-scrollbar"
+        ></ul>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            class="bg-emerald-900/50 p-6 rounded-2xl border border-yellow-500/30"
+          >
+            <h2 class="text-2xl font-bold mb-4 text-yellow-400">
+              📊 الإحصائيات
+            </h2>
+            <div class="space-y-3">
+              <p class="flex justify-between">
+                <span>إجمالي المهام:</span>
+                <span class="font-bold text-yellow-300" id="totalCompleted"
+                  >0</span
+                >
+              </p>
+              <p class="flex justify-between">
+                <span>نسبة الإنجاز:</span>
+                <span class="font-bold text-yellow-300" id="percentage"
+                  >0%</span
+                >
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-emerald-900/50 p-6 rounded-2xl border border-yellow-500/30"
+          >
+            <h2 class="text-2xl font-bold mb-4 text-yellow-400">⭐ التقييم</h2>
+            <div
+              id="starRating"
+              class="flex justify-center gap-2 text-3xl"
+            ></div>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- Footer -->
     <footer
-      class="mt-16 py-3 text-center text-gray-400 border-t border-gray-700"
+      class="mt-16 py-6 text-center text-gray-400 border-t border-yellow-500/30 bg-black/20 backdrop-blur-sm relative z-10"
     >
-      <p>© <span id="year"></span> Ramadan Challenge. All Rights Reserved.</p>
-      <p class="text-sm">Designed & Developed by Ameer Saqer</p>
+      <p class="text-lg">© <span id="year"></span> Ramadan Challenge.</p>
+      <p class="text-sm mt-2">Designed & Developed by Ameer Saqer</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
