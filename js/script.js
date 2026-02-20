@@ -37,14 +37,6 @@ const bonusTasks = [
   "تخصيص 15 دقيقة تدبر فقط",
   "ادعي لنفسك و لمن حولك بكل خير",
 ];
-const verses = [
-  "﴿ فَاذْكُرُونِي أَذْكُرْكُمْ ﴾",
-  "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾",
-  "﴿ وَتَوَكَّلْ عَلَى اللَّهِ ﴾",
-  "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾",
-  "﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾",
-  "﴿ وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ ﴾",
-];
 
 let completed = JSON.parse(localStorage.getItem("completed")) || [];
 let history = JSON.parse(localStorage.getItem("history")) || [];
@@ -197,18 +189,41 @@ const quizQuestions = [
     answer: "عند الضرورة",
   },
   {
-    q: "ما الذي يفتح في رمضان حسب الحديث؟",
+    q: "ما الذي يغلق في رمضان حسب الحديث؟",
     options: ["جهنم", "الجنة", "الكعبة", "المدينة"],
-    answer: "الجنة",
+    answer: "جهنم",
   },
   {
     q: "ما الذي يصرف في رمضان عن الصائم؟",
     options: ["الشيطان", "الطعام", "الشراب", "الضحك"],
     answer: "الشيطان",
   },
+  {
+    q: "كم عدد أجزاء القرآن الكريم؟",
+    options: ["20", "30", "40", "60"],
+    answer: "30",
+  },
+  {
+    q: "في أي ليلة نزل القرآن؟",
+    options: [
+      "ليلة القدر",
+      "ليلة الإسراء",
+      "ليلة النصف من شعبان",
+      "ليلة الجمعة",
+    ],
+    answer: "ليلة القدر",
+  },
+  {
+    q: "ما أول ما نزل من القرآن؟",
+    options: ["اقرأ باسم ربك", "البقرة", "القدر", "المائدة"],
+    answer: "اقرأ باسم ربك",
+  },
 ];
 
 let currentQuizIndex = 0;
+let shuffledQuestions = [];
+let currentQuestionIndex = 0;
+let score = 0;
 
 /* ================= UPDATE UI ================= */
 function updateUI() {
@@ -240,14 +255,35 @@ function updateUI() {
 }
 
 /* ================= VERSE POPUP ================= */
-function showVersePopup() {
-  const verse = verses[Math.floor(Math.random() * verses.length)];
-  Swal.fire({
-    title: "🌙 آية اليوم",
-    text: verse,
-    confirmButtonText: "تدبرتها 🤍",
-    allowOutsideClick: false,
-  });
+async function showVersePopup() {
+  try {
+    const randomAyah = Math.floor(Math.random() * 6236) + 1;
+
+    const response = await fetch(
+      `https://api.alquran.cloud/v1/ayah/${randomAyah}/quran-uthmani`,
+    );
+
+    const data = await response.json();
+
+    const verseText = data.data.text;
+    const surahName = data.data.surah.name;
+    const ayahNumber = data.data.numberInSurah;
+
+    Swal.fire({
+      title: " آية اليوم 🌙",
+      html: `
+        <div style="font-size:18px; line-height:1.8">
+          ﴿ ${verseText} ﴾
+          <br><br>
+          <small>${surahName} - آية ${ayahNumber}</small>
+        </div>
+      `,
+      confirmButtonText: "تدبرتها 🤍",
+      allowOutsideClick: false,
+    });
+  } catch (error) {
+    console.error("Error fetching verse:", error);
+  }
 }
 
 /* ================= TABS ================= */
@@ -421,8 +457,22 @@ function renderHistory() {
 
 /* ================= QUIZ ================= */
 function showQuestion() {
-  const card = document.getElementById("quizCard");
-  const question = quizQuestions[currentQuizIndex];
+  // أول شي نتأكد إذا خلصت الأسئلة
+  if (currentQuestionIndex >= shuffledQuestions.length) {
+    Swal.fire({
+      title: "🎉 انتهت الأسئلة!",
+      text: `نتيجتك: ${score} / ${shuffledQuestions.length}`,
+      icon: "success",
+      confirmButtonText: "إعادة المحاولة",
+    }).then(() => {
+      shuffleQuestions();
+      showQuestion();
+    });
+    return;
+  }
+
+  const question = shuffledQuestions[currentQuestionIndex];
+
   document.getElementById("quizQuestion").textContent = question.q;
 
   const optionsDiv = document.getElementById("quizOptions");
@@ -432,26 +482,43 @@ function showQuestion() {
     const btn = document.createElement("button");
     btn.className =
       "bg-yellow-500 text-black px-3 py-2 rounded font-semibold hover:bg-yellow-600 hover:scale-105 transition transform duration-200";
+
     btn.textContent = opt;
+
     btn.onclick = () => {
-      if (opt === question.answer) {
-        Swal.fire({
-          title: "✅ صحيح!",
-          text: "أحسنت الإجابة",
-          icon: "success",
-          confirmButtonText: "تمام",
-        });
-      } else {
-        Swal.fire({
-          title: "❌ خطأ!",
-          text: `الإجابة الصحيحة: ${question.answer}`,
-          icon: "error",
-          confirmButtonText: "تمام",
-        });
-      }
+      const isCorrect = opt === question.answer;
+
+      if (isCorrect) score++;
+
+      Swal.fire({
+        title: isCorrect ? "✅ صحيح!" : "❌ خطأ!",
+        text: isCorrect
+          ? "أحسنت الإجابة 👏"
+          : `الإجابة الصحيحة: ${question.answer}`,
+        icon: isCorrect ? "success" : "error",
+        confirmButtonText: "السؤال التالي ➜",
+      }).then(() => {
+        currentQuestionIndex++; // نزيد المؤشر
+        showQuestion(); // نعرض التالي
+      });
     };
+
     optionsDiv.appendChild(btn);
   });
+}
+function shuffleQuestions() {
+  shuffledQuestions = [...quizQuestions];
+
+  for (let i = shuffledQuestions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledQuestions[i], shuffledQuestions[j]] = [
+      shuffledQuestions[j],
+      shuffledQuestions[i],
+    ];
+  }
+
+  currentQuestionIndex = 0;
+  score = 0;
 }
 
 document.getElementById("nextBtn").addEventListener("click", () => {
@@ -483,5 +550,6 @@ window.onload = function () {
   renderChallenges();
   renderQuran();
   renderHistory();
+  shuffleQuestions();
   showQuestion();
 };
